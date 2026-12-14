@@ -2,24 +2,98 @@
 
 namespace Database\Seeders;
 
+use App\Models\Kategori;
+use App\Models\Laporan;
+use App\Models\Pengumuman;
+use App\Models\RiwayatStatus;
+use App\Models\Rt;
+use App\Models\Tanggapan;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Data Master RT/RW
+        $rt1 = Rt::create(['nama_rt' => 'RT 01', 'nama_rw' => 'RW 01']);
+        $rt2 = Rt::create(['nama_rt' => 'RT 02', 'nama_rw' => 'RW 01']);
+        $rt3 = Rt::create(['nama_rt' => 'RT 03', 'nama_rw' => 'RW 02']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // 2. Data Master Kategori Isu Kelurahan (SDG 11)
+        $katInfrastruktur = Kategori::create([
+            'nama' => 'Infrastruktur & Jalan',
+            'deskripsi' => 'Jalan berlubang, lampu PJU mati, saluran air tersumbat.',
+        ]);
+        $katKebersihan = Kategori::create([
+            'nama' => 'Kebersihan & Lingkungan',
+            'deskripsi' => 'Tumpukan sampah liar, pencemaran selokan, pohon tumbang.',
+        ]);
+        $katKeamanan = Kategori::create([
+            'nama' => 'Keamanan & Ketertiban',
+            'deskripsi' => 'Gangguan kamtibmas, parkir liar, fasilitas umum rusak.',
+        ]);
+
+        // 3. Akun Awal (Admin, Pegawai, Warga)
+        $admin = User::create([
+            'name' => 'Admin Kelurahan',
+            'email' => 'admin@sigap.test',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+            'rt_id' => null,
+            'no_hp' => '081234567890',
+        ]);
+
+        $pegawai = User::create([
+            'name' => 'Budi Pegawai',
+            'email' => 'pegawai@sigap.test',
+            'password' => Hash::make('password'),
+            'role' => 'pegawai',
+            'rt_id' => null,
+            'no_hp' => '081234567891',
+        ]);
+
+        $warga = User::create([
+            'name' => 'Siti Warga',
+            'email' => 'warga@sigap.test',
+            'password' => Hash::make('password'),
+            'role' => 'warga',
+            'rt_id' => $rt1->id,
+            'no_hp' => '081234567892',
+        ]);
+
+        // 4. Contoh 1 Laporan Awal + Tanggapan + Riwayat Status
+        $laporan = Laporan::create([
+            'user_id' => $warga->id,
+            'kategori_id' => $katInfrastruktur->id,
+            'rt_id' => $rt1->id,
+            'judul' => 'Lampu PJU Gang Melati Mati Total',
+            'deskripsi' => 'Sudah 3 hari lampu penerangan jalan di depan pos kamling RT 01 mati sehingga rawan saat malam hari.',
+            'foto' => null,
+            'status' => 'diproses',
+            'tanggal_lapor' => now()->toDateString(),
+        ]);
+
+        RiwayatStatus::create([
+            'laporan_id' => $laporan->id,
+            'user_id' => $pegawai->id,
+            'status_lama' => 'dilaporkan',
+            'status_baru' => 'diproses',
+        ]);
+
+        Tanggapan::create([
+            'laporan_id' => $laporan->id,
+            'user_id' => $pegawai->id,
+            'isi' => 'Laporan sudah diterima, teknisi kelurahan dijadwalkan mengecek lokasi besok pagi.',
+        ]);
+
+        // 5. Contoh Pengumuman Kelurahan
+        Pengumuman::create([
+            'user_id' => $admin->id,
+            'judul' => 'Kerja Bakti Pembersihan Saluran Air RW 01',
+            'isi' => 'Diharapkan seluruh warga RW 01 berpartisipasi dalam kerja bakti pada hari Minggu pukul 07.00 WIB.',
+            'tanggal' => now()->toDateString(),
         ]);
     }
 }
