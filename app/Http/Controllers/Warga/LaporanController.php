@@ -8,6 +8,7 @@ use App\Models\Laporan;
 use App\Models\RiwayatStatus;
 use App\Models\Rt;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class LaporanController extends Controller
 {
@@ -64,6 +65,40 @@ class LaporanController extends Controller
         abort_if($laporan->user_id !== auth()->id(), 403);
     }
     
+    public function edit(Laporan $laporan)
+    {
+        $this->pastikanMilikSendiri($laporan);
+        $this->pastikanMasihDilaporkan($laporan);
+
+        return view('warga.laporan.edit', $this->dataForm() + ['laporan' => $laporan]);
+    }
+
+    public function update(Request $request, Laporan $laporan)
+    {
+        $this->pastikanMilikSendiri($laporan);
+        $this->pastikanMasihDilaporkan($laporan);
+
+        $data = $request->validate($this->aturan());
+
+        if ($request->hasFile('foto')) {
+            if ($laporan->foto) {
+                Storage::disk('public')->delete($laporan->foto);
+            }
+
+            $data['foto'] = $request->file('foto')->store('laporan', 'public');
+        }
+
+        $laporan->update($data);
+
+        return redirect()->route('warga.laporan.show', $laporan)->with('success', 'Laporan diperbarui.');
+    }
+
+    // Laporan yang sudah ditangani pegawai tidak boleh diubah atau dihapus.
+    private function pastikanMasihDilaporkan(Laporan $laporan): void
+    {
+        abort_if($laporan->status !== 'dilaporkan', 403, 'Laporan sudah diproses dan tidak bisa diubah.');
+    }
+
     private function aturan(): array
     {
         return [

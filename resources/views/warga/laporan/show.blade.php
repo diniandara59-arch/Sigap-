@@ -13,6 +13,10 @@
     <img src='{{ Storage::url($laporan->foto) }}' alt='Foto bukti laporan' class='img-fluid rounded mb-3 d-block' style='max-height:300px'>
 @endif
 
+@if($laporan->status === 'dilaporkan')
+    <a href='{{ route('warga.laporan.edit', $laporan) }}' class='btn btn-warning'>Edit</a>
+@endif
+
 <h5 class='mt-4'>Tanggapan</h5>
 @forelse($laporan->tanggapans as $t)
     <div class='card mb-2'>
