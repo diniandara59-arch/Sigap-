@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Pegawai\LaporanController as PegawaiLaporanController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'beranda'])->name('home');
 
@@ -33,3 +34,9 @@ Route::prefix('pegawai')->name('pegawai.')->group(function () {
     Route::patch('laporan/{laporan}/status', [PegawaiLaporanController::class, 'updateStatus'])->name('laporan.status');
     Route::post('laporan/{laporan}/tanggapan', [PegawaiLaporanController::class, 'storeTanggapan'])->name('laporan.tanggapan');
 });
+
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
+    ->name('register');
+
+Route::post('/register', [RegisterController::class, 'register'])
+    ->name('register.store');

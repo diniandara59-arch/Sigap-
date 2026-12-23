@@ -17,9 +17,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Data Master RT/RW
-        $rt1 = Rt::create(['nama_rt' => 'RT 01', 'nama_rw' => 'RW 01']);
-        $rt2 = Rt::create(['nama_rt' => 'RT 02', 'nama_rw' => 'RW 01']);
-        $rt3 = Rt::create(['nama_rt' => 'RT 03', 'nama_rw' => 'RW 02']);
+        $rt1 = Rt::create(['nama_rt' => 'RT 15', 'nama_rw' => 'RW 05']);
+        $rt2 = Rt::create(['nama_rt' => 'RT 17', 'nama_rw' => 'RW 05']);
+        $rt3 = Rt::create(['nama_rt' => 'RT 20', 'nama_rw' => 'RW 05']);
 
         // 2. Data Master Kategori Isu Kelurahan (SDG 11)
         $katInfrastruktur = Kategori::create([
@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
             'kategori_id' => $katInfrastruktur->id,
             'rt_id' => $rt1->id,
             'judul' => 'Lampu PJU Gang Melati Mati Total',
-            'deskripsi' => 'Sudah 3 hari lampu penerangan jalan di depan pos kamling RT 01 mati sehingga rawan saat malam hari.',
+            'deskripsi' => 'Sudah 3 hari lampu penerangan jalan di depan pos kamling RT 15 mati sehingga rawan saat malam hari.',
             'foto' => null,
             'status' => 'diproses',
             'tanggal_lapor' => now()->toDateString(),
@@ -91,8 +91,8 @@ class DatabaseSeeder extends Seeder
         // 5. Contoh Pengumuman Kelurahan
         Pengumuman::create([
             'user_id' => $admin->id,
-            'judul' => 'Kerja Bakti Pembersihan Saluran Air RW 01',
-            'isi' => 'Diharapkan seluruh warga RW 01 berpartisipasi dalam kerja bakti pada hari Minggu pukul 07.00 WIB.',
+            'judul' => 'Kerja Bakti Pembersihan Saluran Air RW 05',
+            'isi' => 'Diharapkan seluruh warga RW 05 berpartisipasi dalam kerja bakti pada hari Minggu pukul 07.00 WIB.',
             'tanggal' => now()->toDateString(),
         ]);
     }
