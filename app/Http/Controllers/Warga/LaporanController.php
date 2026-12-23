@@ -64,7 +64,7 @@ class LaporanController extends Controller
     {
         abort_if($laporan->user_id !== auth()->id(), 403);
     }
-    
+
     public function edit(Laporan $laporan)
     {
         $this->pastikanMilikSendiri($laporan);
@@ -97,6 +97,20 @@ class LaporanController extends Controller
     private function pastikanMasihDilaporkan(Laporan $laporan): void
     {
         abort_if($laporan->status !== 'dilaporkan', 403, 'Laporan sudah diproses dan tidak bisa diubah.');
+    }
+    
+    public function destroy(Laporan $laporan)
+    {
+        $this->pastikanMilikSendiri($laporan);
+        $this->pastikanMasihDilaporkan($laporan);
+
+        if ($laporan->foto) {
+            Storage::disk('public')->delete($laporan->foto);
+        }
+
+        $laporan->delete();
+
+        return redirect()->route('warga.laporan.index')->with('success', 'Laporan dihapus.');
     }
 
     private function aturan(): array

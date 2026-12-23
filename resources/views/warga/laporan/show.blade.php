@@ -15,6 +15,11 @@
 
 @if($laporan->status === 'dilaporkan')
     <a href='{{ route('warga.laporan.edit', $laporan) }}' class='btn btn-warning'>Edit</a>
+        <form method='POST' action='{{ route('warga.laporan.destroy', $laporan) }}' class='d-inline' data-confirm='Hapus laporan ini?'>
+        @csrf
+        @method('DELETE')
+        <button class='btn btn-danger'>Hapus</button>
+    </form>
 @endif
 
 <h5 class='mt-4'>Tanggapan</h5>
