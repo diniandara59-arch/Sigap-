@@ -9,7 +9,10 @@
         'ditolak' => 'danger',
     ];
 @endphp
-<h3 class='mb-3'>Laporan Saya</h3>
+<div class='d-flex justify-content-between mb-3'>
+    <h3>Laporan Saya</h3>
+    <a href='{{ route('warga.laporan.create') }}' class='btn btn-primary'>Buat Laporan</a>
+</div>
 <div class='table-responsive'>
     <table id='tabel-laporan' class='table table-bordered bg-white'>
         <thead>
