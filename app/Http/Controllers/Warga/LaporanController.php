@@ -49,7 +49,21 @@ class LaporanController extends Controller
 
         return redirect()->route('warga.laporan.index')->with('success', 'Laporan berhasil dikirim.');
     }
+    public function show(Laporan $laporan)
+    {
+        $this->pastikanMilikSendiri($laporan);
 
+        $laporan->load(['kategori', 'rt', 'tanggapans.user', 'riwayatStatuses']);
+
+        return view('warga.laporan.show', compact('laporan'));
+    }
+
+    // Warga hanya boleh membuka laporannya sendiri.
+    private function pastikanMilikSendiri(Laporan $laporan): void
+    {
+        abort_if($laporan->user_id !== auth()->id(), 403);
+    }
+    
     private function aturan(): array
     {
         return [

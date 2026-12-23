@@ -21,6 +21,7 @@
                 <th>Judul</th>
                 <th>Kategori</th>
                 <th>Status</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -30,6 +31,7 @@
                     <td>{{ $l->judul }}</td>
                     <td>{{ $l->kategori->nama ?? '-' }}</td>
                     <td><span class='badge text-bg-{{ $warnaStatus[$l->status] ?? 'secondary' }}'>{{ $l->status }}</span></td>
+                    <td><a href='{{ route('warga.laporan.show', $l) }}' class='btn btn-sm btn-info'>Detail</a></td>
                 </tr>
             @endforeach
         </tbody>
