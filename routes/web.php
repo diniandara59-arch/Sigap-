@@ -7,6 +7,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// ===== LOGIN (Eko) =====
+Route::middleware('guest')->group(function () {
+    Route::get('login', [\App\Http\Controllers\Auth\LoginController::class, 'create'])->name('login');
+    Route::post('login', [\App\Http\Controllers\Auth\LoginController::class, 'store'])->middleware('throttle:10,1');
+});
+Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
 // ===== WARGA (Eko) =====
 Route::prefix('warga')->name('warga.')->group(function () {
     Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
