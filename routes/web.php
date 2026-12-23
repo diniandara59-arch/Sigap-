@@ -7,6 +7,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// ===== WARGA (Eko) =====
+Route::prefix('warga')->name('warga.')->group(function () {
+    Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
+});
+
 // ===== ADMIN (Dini) =====
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
