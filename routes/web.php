@@ -3,9 +3,7 @@
 use App\Http\Controllers\Pegawai\LaporanController as PegawaiLaporanController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'beranda'])->name('home');
 
 // ===== LOGIN (Eko) =====
 Route::middleware('guest')->group(function () {
@@ -15,7 +13,7 @@ Route::middleware('guest')->group(function () {
 Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // ===== WARGA (Eko) =====
-Route::prefix('warga')->name('warga.')->group(function () {
+Route::middleware(['auth', 'role:warga'])->prefix('warga')->name('warga.')->group(function () {
     Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
 });
 

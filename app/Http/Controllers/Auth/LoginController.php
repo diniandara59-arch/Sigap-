@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
+    public function beranda()
+    {
+        return redirect(Auth::check() ? $this->halamanUtama(Auth::user()) : route('login'));
+    }
+
     public function create()
     {
         return view('auth.login');
