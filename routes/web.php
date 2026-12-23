@@ -1,7 +1,18 @@
 <?php
 
+use App\Http\Controllers\Pegawai\LaporanController as PegawaiLaporanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+// ===== PEGAWAI (Ryan) =====
+// Setelah auth ter-merge, ubah baris pertama menjadi:
+// Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
+Route::prefix('pegawai')->name('pegawai.')->group(function () {
+    Route::get('laporan', [PegawaiLaporanController::class, 'index'])->name('laporan.index');
+    Route::get('laporan/{laporan}', [PegawaiLaporanController::class, 'show'])->name('laporan.show');
+    Route::patch('laporan/{laporan}/status', [PegawaiLaporanController::class, 'updateStatus'])->name('laporan.status');
+    Route::post('laporan/{laporan}/tanggapan', [PegawaiLaporanController::class, 'storeTanggapan'])->name('laporan.tanggapan');
 });
