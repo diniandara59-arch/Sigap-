@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Pegawai;
 
 use App\Http\Controllers\Controller;
+use App\Models\Kategori;
 use App\Models\Laporan;
 use App\Models\RiwayatStatus;
 use App\Models\Tanggapan;
@@ -11,12 +12,20 @@ use Illuminate\Support\Facades\DB;
 
 class LaporanController extends Controller
 {
-    // Daftar semua laporan warga
-    public function index()
+    // Daftar laporan warga, bisa difilter
+    public function index(Request $request)
     {
-        $laporans = Laporan::with(['user', 'kategori', 'rt'])->latest()->get();
+        $laporans = Laporan::with(['user', 'kategori', 'rt'])
+            ->when($request->status, fn ($q, $v) => $q->where('status', $v))
+            ->when($request->kategori_id, fn ($q, $v) => $q->where('kategori_id', $v))
+            ->when($request->dari, fn ($q, $v) => $q->whereDate('tanggal_lapor', '>=', $v))
+            ->when($request->sampai, fn ($q, $v) => $q->whereDate('tanggal_lapor', '<=', $v))
+            ->latest()
+            ->get();
 
-        return view('pegawai.laporan.index', compact('laporans'));
+        $kategoris = Kategori::orderBy('nama')->get();
+
+        return view('pegawai.laporan.index', compact('laporans', 'kategoris'));
     }
 
     // Detail satu laporan

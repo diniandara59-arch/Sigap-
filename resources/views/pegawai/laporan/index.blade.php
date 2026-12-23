@@ -5,6 +5,35 @@
 @section('content')
 <h3 class='mb-3'>Semua Laporan Warga</h3>
 
+<form method='GET' class='row g-2 mb-3'>
+    <div class='col-md-2'>
+        <select name='status' class='form-select'>
+            <option value=''>Semua status</option>
+            @foreach(['dilaporkan', 'diproses', 'selesai'] as $s)
+                <option value='{{ $s }}' @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class='col-md-3'>
+        <select name='kategori_id' class='form-select'>
+            <option value=''>Semua kategori</option>
+            @foreach($kategoris as $k)
+                <option value='{{ $k->id }}' @selected(request('kategori_id') == $k->id)>{{ $k->nama }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class='col-md-2'>
+        <input type='date' name='dari' class='form-control' value='{{ request('dari') }}'>
+    </div>
+    <div class='col-md-2'>
+        <input type='date' name='sampai' class='form-control' value='{{ request('sampai') }}'>
+    </div>
+    <div class='col-md-3'>
+        <button class='btn btn-primary'>Terapkan</button>
+        <a href='{{ route('pegawai.laporan.index') }}' class='btn btn-secondary'>Reset</a>
+    </div>
+</form>
+
 <table class='table table-bordered bg-white'>
     <thead>
         <tr>
