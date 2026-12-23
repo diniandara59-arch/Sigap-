@@ -16,6 +16,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // Setelah auth ter-merge, ubah baris pertama menjadi:
 // Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
 Route::prefix('pegawai')->name('pegawai.')->group(function () {
+    // Dashboard dan Laporan
+    Route::get('dashboard', [\App\Http\Controllers\Pegawai\DashboardController::class, 'index'])->name('dashboard');
     Route::get('laporan', [PegawaiLaporanController::class, 'index'])->name('laporan.index');
     Route::get('laporan/{laporan}', [PegawaiLaporanController::class, 'show'])->name('laporan.show');
     Route::patch('laporan/{laporan}/status', [PegawaiLaporanController::class, 'updateStatus'])->name('laporan.status');
