@@ -7,6 +7,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// ===== ADMIN (Dini) =====
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
+});
+
 // ===== PEGAWAI (Ryan) =====
 // Setelah auth ter-merge, ubah baris pertama menjadi:
 // Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
