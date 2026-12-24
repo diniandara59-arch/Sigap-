@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Database\QueryException;
 
 class KategoriController extends Controller
 {
@@ -44,9 +45,15 @@ class KategoriController extends Controller
         return redirect()->route('admin.kategori.index')->with('success', 'Kategori diperbarui.');
     }
 
-    public function destroy(Kategori $kategori)
-    {
+   public function destroy(Kategori $kategori)
+{
+    try {
         $kategori->delete();
-        return redirect()->route('admin.kategori.index')->with('success', 'Kategori dihapus.');
+    } catch (QueryException $e) {
+        return redirect()->route('admin.kategori.index')
+            ->with('error', 'Kategori tidak bisa dihapus karena masih dipakai laporan.');
     }
+
+    return redirect()->route('admin.kategori.index')->with('success', 'Kategori dihapus.');
+}
 }
