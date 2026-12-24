@@ -33,3 +33,9 @@ Route::prefix('pegawai')->name('pegawai.')->group(function () {
     Route::patch('laporan/{laporan}/status', [PegawaiLaporanController::class, 'updateStatus'])->name('laporan.status');
     Route::post('laporan/{laporan}/tanggapan', [PegawaiLaporanController::class, 'storeTanggapan'])->name('laporan.tanggapan');
 });
+
+// ===== ADMIN (Dini) =====
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
+    Route::resource('rt', \App\Http\Controllers\Admin\RtController::class)->except('show');
+});
