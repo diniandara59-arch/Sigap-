@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Pegawai\LaporanController as PegawaiLaporanController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RegisterController;
 
 Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'beranda'])->name('home');
 
@@ -17,11 +18,6 @@ Route::middleware(['auth', 'role:warga'])->prefix('warga')->name('warga.')->grou
     Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
 });
 
-// ===== ADMIN (Dini) =====
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
-});
-
 // ===== PEGAWAI (Ryan) =====
 // Setelah auth ter-merge, ubah baris pertama menjadi:
 // Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
@@ -34,6 +30,11 @@ Route::prefix('pegawai')->name('pegawai.')->group(function () {
     Route::post('laporan/{laporan}/tanggapan', [PegawaiLaporanController::class, 'storeTanggapan'])->name('laporan.tanggapan');
 });
 
+Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
+    ->name('register');
+
+Route::post('/register', [RegisterController::class, 'register'])
+    ->name('register.store');
 // ===== ADMIN (Dini) =====
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
