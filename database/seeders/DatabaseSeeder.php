@@ -37,27 +37,27 @@ class DatabaseSeeder extends Seeder
 
         // 3. Akun Awal (Admin, Pegawai, Warga)
         $admin = User::create([
-            'name' => 'Admin Kelurahan',
+            'name' => 'Ryan Admin Kelurahan',
             'email' => 'admin@sigap.test',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('admin123'),
             'role' => 'admin',
             'rt_id' => null,
             'no_hp' => '081234567890',
         ]);
 
         $pegawai = User::create([
-            'name' => 'Budi Pegawai',
+            'name' => 'Eko Pegawai',
             'email' => 'pegawai@sigap.test',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('pegawai123'),
             'role' => 'pegawai',
             'rt_id' => null,
             'no_hp' => '081234567891',
         ]);
 
         $warga = User::create([
-            'name' => 'Siti Warga',
+            'name' => 'Zany Warga',
             'email' => 'warga@sigap.test',
-            'password' => Hash::make('password'),
+            'password' => Hash::make('warga123'),
             'role' => 'warga',
             'rt_id' => $rt1->id,
             'no_hp' => '081234567892',

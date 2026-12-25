@@ -18,11 +18,6 @@ Route::middleware(['auth', 'role:warga'])->prefix('warga')->name('warga.')->grou
     Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
 });
 
-// ===== ADMIN (Dini) =====
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
-});
-
 // ===== PEGAWAI (Ryan) =====
 // Setelah auth ter-merge, ubah baris pertama menjadi:
 // Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
@@ -40,3 +35,8 @@ Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
 
 Route::post('/register', [RegisterController::class, 'register'])
     ->name('register.store');
+// ===== ADMIN (Dini) =====
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
+    Route::resource('rt', \App\Http\Controllers\Admin\RtController::class)->except('show');
+});
