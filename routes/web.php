@@ -19,7 +19,16 @@ Route::middleware(['auth', 'role:warga'])->prefix('warga')->name('warga.')->grou
 });
 
 // ===== PEGAWAI (Ryan) =====
+fitur-auth
+// Setelah auth ter-merge, ubah baris pertama menjadi:
+// Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
+Route::middleware(['auth', 'role:pegawai'])
+    ->prefix('pegawai')
+    ->name('pegawai.')
+    ->group(function () {
+=======
 Route::middleware(['auth', 'role:pegawai'])->prefix('pegawai')->name('pegawai.')->group(function () {
+ main
     // Dashboard dan Laporan
     Route::get('dashboard', [\App\Http\Controllers\Pegawai\DashboardController::class, 'index'])->name('dashboard');
     Route::get('laporan', [PegawaiLaporanController::class, 'index'])->name('laporan.index');
