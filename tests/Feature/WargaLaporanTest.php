@@ -68,7 +68,7 @@ class WargaLaporanTest extends TestCase
         $this->actingAs($this->warga);
 
         $this->get(route('warga.laporan.index'))->assertOk()->assertSee('Lampu mati');
-        $this->get(route('warga.laporan.create'))->assertOk()->assertSee('RW 01 / RT 01');
+        $this->get(route('warga.laporan.create'))->assertOk()->assertSee('RW 05 / RT 15');
         $this->get(route('warga.laporan.show', $laporan))->assertOk()->assertSee('laporan/contoh.png');
         $this->get(route('warga.laporan.edit', $laporan))->assertOk()->assertSee('Lampu mati');
     }
