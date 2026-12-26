@@ -95,5 +95,8 @@ class DatabaseSeeder extends Seeder
             'isi' => 'Diharapkan seluruh warga RW 05 berpartisipasi dalam kerja bakti pada hari Minggu pukul 07.00 WIB.',
             'tanggal' => now()->toDateString(),
         ]);
+
+        // 6. Data demo: 20 laporan acak dari factory
+        Laporan::factory(20)->create();
     }
 }
