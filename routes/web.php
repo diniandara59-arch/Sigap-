@@ -41,3 +41,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('rt', \App\Http\Controllers\Admin\RtController::class)->except('show');
     Route::resource('pegawai', \App\Http\Controllers\Admin\PegawaiController::class)->except('show');
 });
+
+// ===== UNDUH FOTO (Dini) =====
+Route::get('laporan/{laporan}/foto', [\App\Http\Controllers\FotoLaporanController::class, 'unduh'])
+    ->middleware('auth')
+    ->name('laporan.foto');
