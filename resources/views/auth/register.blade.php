@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrasi Warga - SIGAP</title>
-    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
-</head>
-<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 py-4">
+@extends('layouts.app')
+
+@section('title', 'Daftar')
+
+@section('content')
+
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-12 col-sm-10 col-md-8 col-lg-5">
@@ -86,5 +83,5 @@
             </div>
         </div>
     </div>
-</body>
-</html>
+
+@endsection
