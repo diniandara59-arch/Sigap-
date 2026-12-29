@@ -1,79 +1,156 @@
-$primary: #0f5c66;
-$success: #2f7d5b;
-$warning: #c8871b;
-$danger: #b3402f;
-$secondary: #5b6b73;
+// Palet Warna Standar Kantor / Enterprise (Clean, Elegan & Profesional)
+$primary: #1e3a8a;          // Deep Corporate Blue
+$success: #15803d;          // Forest Green tenang
+$warning: #b45309;          // Amber gelap
+$danger: #b91c1c;           // Crimson tenang
+$info: #0369a1;             // Slate Blue
+$secondary: #475569;        // Cool Slate
 
-$body-bg: #f5f6f4;
-$body-color: #1d2b33;
-$border-color: #dde2e1;
-$link-color: #0f5c66;
+$body-bg: #f1f5f9;          // Abu netral solid (bikin kartu putih menonjol tanpa ramai)
+$body-color: #1e293b;       // Teks utama (charcoal gelap, nyaman dibaca)
+$border-color: #cbd5e1;
+$link-color: #1e3a8a;
 
-$font-size-base: 0.9375rem;
+$font-size-base: 0.9rem;    // Sedikit lebih ringkas ala dashboard kantor
 $headings-font-weight: 600;
-$headings-color: #14222a;
+$headings-color: #0f172a;
 
-$border-radius: 0.375rem;
-$border-radius-lg: 0.625rem;
+$border-radius: 0.375rem;   // Sudut tegas dan profesional
+$border-radius-lg: 0.5rem;
 $btn-font-weight: 500;
-$input-border-color: #c9d1d0;
-$input-focus-border-color: #0f5c66;
-$input-focus-box-shadow: 0 0 0 0.2rem rgba(15, 92, 102, 0.18);
-$card-border-color: #dde2e1;
-$card-box-shadow: none;
-$navbar-light-active-color: #0f5c66;
+
+$input-border-color: #cbd5e1;
+$input-focus-border-color: #1e3a8a;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.12);
+
+$card-border-color: #e2e8f0;
+$card-bg: #ffffff;
 
 $font-family-sans-serif: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 @import 'bootstrap/scss/bootstrap';
 
-// Halaman
+// Layout utama
+body {
+    background-color: #f1f5f9;
+    min-height: 100vh;
+}
+
 main.container {
-    max-width: 1040px;
+    max-width: 1120px;
 }
 
-h3, h4 {
-    letter-spacing: -0.01em;
+h1, h2, h3, h4, h5 {
+    letter-spacing: -0.015em;
 }
 
-// Navbar putih dengan garis tipis
+// ===== NAVBAR: SOLID NAVY CORPORATE =====
+.navbar {
+    background-color: #0f172a !important;
+    border-bottom: 1px solid #1e293b !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+
 .navbar-brand {
-    font-weight: 600;
-    color: #0f5c66;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: #ffffff !important;
 }
 
 .navbar .nav-link {
-    color: #5b6b73;
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    padding: 0.45rem 0.85rem !important;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.navbar .nav-link:hover,
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
 .navbar .nav-link.active {
-    color: #0f5c66;
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
-// Satu-satunya aksen hangat: garis di bawah menu aktif
-.navbar .nav-link.active {
-    box-shadow: inset 0 -2px 0 #c8871b;
+.navbar .navbar-text,
+.navbar span,
+.navbar .text-muted {
+    color: #e2e8f0 !important;
+    font-size: 0.875rem;
 }
 
-// Kartu: garis halus, tanpa bayangan
+// Tombol Keluar di navbar: clean, outline abu terang
+.navbar .btn-outline-secondary,
+.navbar .btn-outline-dark,
+.navbar .btn-light,
+.navbar button[type='submit'] {
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+    background-color: transparent !important;
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.75rem;
+}
+
+.navbar .btn-outline-secondary:hover,
+.navbar .btn-outline-dark:hover,
+.navbar .btn-light:hover,
+.navbar button[type='submit']:hover {
+    background-color: #1e293b !important;
+    border-color: #94a3b8 !important;
+    color: #ffffff !important;
+}
+
+// ===== KARTU: Crisp, Bersih & Minimalis =====
 .card {
-    border-radius: 0.625rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-// Tabel: bersih, hanya garis horizontal
+.card-header {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.25rem;
+}
+
+// ===== TABEL: Standar Aplikasi Kantor =====
 .table {
-    background: #fff;
-    border: 1px solid #dde2e1;
-    border-radius: 0.625rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
     overflow: hidden;
+    font-size: 0.875rem;
 }
 
 .table > thead th {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    color: #5b6b73;
-    background: #fafbfa;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 0.75rem 1rem;
+}
+
+.table > tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    color: #1e293b;
+}
+
+.table > tbody > tr:hover {
+    background-color: #f8fafc;
 }
 
 .table-bordered > :not(caption) > * {
@@ -82,21 +159,53 @@ h3, h4 {
 
 .table-bordered > :not(caption) > * > * {
     border-width: 0 0 1px;
+    border-color: #e2e8f0;
 }
 
 .table > tbody > tr:last-child > * {
     border-bottom: 0;
 }
 
-// Tombol dan badge
+// ===== TOMBOL, FORM & BADGE =====
 .btn {
-    padding: 0.4rem 0.9rem;
+    font-size: 0.875rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 0.375rem;
+}
+
+.btn-primary {
+    background-color: #1e3a8a;
+    border-color: #1e3a8a;
+}
+
+.btn-primary:hover {
+    background-color: #172554;
+    border-color: #172554;
 }
 
 .btn-sm {
+    font-size: 0.8125rem;
     padding: 0.25rem 0.6rem;
 }
 
 .badge {
     font-weight: 500;
+    font-size: 0.75rem;
+    padding: 0.35em 0.6em;
+    border-radius: 0.25rem;
+}
+
+.form-control,
+.form-select {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    font-size: 0.875rem;
+    border-radius: 0.375rem;
+}
+
+.form-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 0.35rem;
 }
