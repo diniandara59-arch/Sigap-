@@ -1,4 +1,4 @@
-<nav class='navbar navbar-expand-lg navbar-dark bg-primary'>
+<nav class='navbar navbar-expand-lg bg-white border-bottom'>
     <div class='container'>
         <a class='navbar-brand' href='/'>SIGAP</a>
         <button class='navbar-toggler' type='button' data-bs-toggle='collapse' data-bs-target='#menu'>
@@ -8,8 +8,11 @@
             <ul class='navbar-nav me-auto'>
                 @auth
                     @if(auth()->user()->role === 'warga')
-                        <li class='nav-item'><a class='nav-link' href='/warga/laporan'>Laporan Saya</a></li>
-                        <li class='nav-item'><a class='nav-link' href='/warga/laporan/create'>Buat Laporan</a></li>
+                        <li class='nav-item'><a @class(['nav-link', 'active' => request()->is('warga/laporan')
+                            || request()->is('warga/laporan/*') && ! request()->is('warga/laporan/create')])
+                            href='/warga/laporan'>Laporan Saya</a></li>
+                        <li class='nav-item'><a @class(['nav-link', 'active' => request()->is('warga/laporan/create')])
+                            href='/warga/laporan/create'>Buat Laporan</a></li>
                     @elseif(auth()->user()->role === 'pegawai')
                         <li class='nav-item'><a class='nav-link' href='/pegawai/dashboard'>Dashboard</a></li>
                         <li class='nav-item'><a class='nav-link' href='/pegawai/laporan'>Semua Laporan</a></li>
@@ -26,7 +29,7 @@
                     <li class='nav-item'>
                         <form method='POST' action='/logout'>
                             @csrf
-                            <button class='btn btn-outline-light btn-sm'>Keluar</button>
+                            <button class='btn btn-outline-secondary btn-sm'>Keluar</button>
                         </form>
                     </li>
                 @else

@@ -7,9 +7,9 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class='bg-light'>
+<body>
     @include('layouts.navbar')
-    <main class='container py-4'>
+    <main class='container py-5'>
         @include('layouts.alerts')
         @yield('content')
     </main>
