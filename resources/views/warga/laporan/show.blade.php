@@ -9,8 +9,19 @@
     Status: <strong>{{ $laporan->status }}</strong>
 </p>
 <p>{{ $laporan->deskripsi }}</p>
-@if($laporan->foto)
-    <img src='{{ Storage::url($laporan->foto) }}' alt='Foto bukti laporan' class='img-fluid rounded mb-3 d-block' style='max-height:300px'>
+@if ($laporan->foto)
+    <div class="mb-3">
+        <img src="{{ asset('storage/' . $laporan->foto) }}"
+             alt="Foto bukti laporan"
+             class="img-fluid rounded mb-2"
+             style="max-height: 360px;">
+        <br>
+        <a href="{{ asset('storage/' . $laporan->foto) }}"
+           download
+           class="btn btn-sm btn-outline-primary">
+            Unduh Foto
+        </a>
+    </div>
 @endif
 
 @if($laporan->status === 'dilaporkan')
