@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\WargaController;
 use App\Http\Controllers\Pegawai\LaporanController as PegawaiLaporanController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\Warga\LaporanController as WargaLaporanController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [\App\Http\Controllers\Auth\LoginController::class, 'beranda'])->name('home');
 
@@ -15,7 +17,8 @@ Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'destr
 
 // ===== WARGA (Eko) =====
 Route::middleware(['auth', 'role:warga'])->prefix('warga')->name('warga.')->group(function () {
-    Route::resource('laporan', \App\Http\Controllers\Warga\LaporanController::class);
+    Route::resource('laporan', WargaLaporanController::class);
+    Route::post('laporan/{laporan}/rating', [WargaLaporanController::class, 'beriRating'])->name('laporan.rating');
 });
 
 // ===== PEGAWAI (Ryan) =====
@@ -40,6 +43,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriController::class)->except('show');
     Route::resource('rt', \App\Http\Controllers\Admin\RtController::class)->except('show');
     Route::resource('pegawai', \App\Http\Controllers\Admin\PegawaiController::class)->except('show');
+    Route::get('warga', [WargaController::class, 'index'])->name('warga.index');
+    Route::delete('warga/{warga}', [WargaController::class, 'destroy'])->name('warga.destroy');
 });
 
 // ===== UNDUH FOTO (Dini) =====

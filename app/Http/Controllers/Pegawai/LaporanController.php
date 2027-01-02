@@ -9,6 +9,7 @@ use App\Models\RiwayatStatus;
 use App\Models\Tanggapan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class LaporanController extends Controller
 {
@@ -21,7 +22,8 @@ class LaporanController extends Controller
             ->when($request->dari, fn ($q, $v) => $q->whereDate('tanggal_lapor', '>=', $v))
             ->when($request->sampai, fn ($q, $v) => $q->whereDate('tanggal_lapor', '<=', $v))
             ->latest()
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         $kategoris = Kategori::orderBy('nama')->get();
 
@@ -36,27 +38,39 @@ class LaporanController extends Controller
         return view('pegawai.laporan.show', compact('laporan'));
     }
 
-    // Ubah status dan catat riwayatnya
+    // Ubah status, upload foto after, dan catat riwayatnya
     public function updateStatus(Request $request, Laporan $laporan)
     {
         $request->validate([
             'status' => 'required|in:dilaporkan,diproses,selesai',
+            'foto_after' => 'nullable|image|max:2048',
         ]);
 
         $lama = $laporan->status;
         $baru = $request->status;
+        $dataUpdate = ['status' => $baru];
 
-        if ($lama !== $baru) {
-            // Status dan riwayat harus tersimpan bersamaan
-            DB::transaction(function () use ($laporan, $lama, $baru) {
-                $laporan->update(['status' => $baru]);
+        if ($request->hasFile('foto_after')) {
+            if ($laporan->foto_after) {
+                Storage::disk('public')->delete($laporan->foto_after);
+            }
 
-                RiwayatStatus::create([
-                    'laporan_id' => $laporan->id,
-                    'user_id' => auth()->id(),
-                    'status_lama' => $lama,
-                    'status_baru' => $baru,
-                ]);
+            $dataUpdate['foto_after'] = $request->file('foto_after')->store('laporan_after', 'public');
+        }
+
+        if ($lama !== $baru || $request->hasFile('foto_after')) {
+            // Status, foto after, dan riwayat tersimpan bersamaan
+            DB::transaction(function () use ($laporan, $lama, $baru, $dataUpdate) {
+                $laporan->update($dataUpdate);
+
+                if ($lama !== $baru) {
+                    RiwayatStatus::create([
+                        'laporan_id' => $laporan->id,
+                        'user_id' => auth()->id(),
+                        'status_lama' => $lama,
+                        'status_baru' => $baru,
+                    ]);
+                }
             });
         }
 

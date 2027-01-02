@@ -10,15 +10,19 @@ class Laporan extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
-        'kategori_id',
-        'rt_id',
-        'judul',
-        'deskripsi',
-        'foto',
-        'status',
-        'tanggal_lapor',
-    ];
+    'user_id',
+    'kategori_id',
+    'rt_id',
+    'alamat_detail',
+    'judul',
+    'deskripsi',
+    'foto',
+    'foto_after',
+    'status',
+    'rating',
+    'ulasan_rating',
+    'tanggal_lapor',
+];
 
     public function user()
     {
