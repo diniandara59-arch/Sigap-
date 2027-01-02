@@ -17,7 +17,7 @@ class LaporanController extends Controller
         $laporans = Laporan::with(['kategori', 'rt'])
             ->where('user_id', auth()->id())
             ->latest()
-            ->get();
+            ->paginate(10);
 
         return view('warga.laporan.index', compact('laporans'));
     }
@@ -50,11 +50,12 @@ class LaporanController extends Controller
 
         return redirect()->route('warga.laporan.index')->with('success', 'Laporan berhasil dikirim.');
     }
+
     public function show(Laporan $laporan)
     {
         $this->pastikanMilikSendiri($laporan);
 
-        $laporan->load(['kategori', 'rt', 'tanggapans.user', 'riwayatStatuses']);
+        $laporan->load(['user', 'kategori', 'rt', 'tanggapans.user', 'riwayatStatuses']);
 
         return view('warga.laporan.show', compact('laporan'));
     }
@@ -98,7 +99,7 @@ class LaporanController extends Controller
     {
         abort_if($laporan->status !== 'dilaporkan', 403, 'Laporan sudah diproses dan tidak bisa diubah.');
     }
-    
+
     public function destroy(Laporan $laporan)
     {
         $this->pastikanMilikSendiri($laporan);
@@ -113,6 +114,22 @@ class LaporanController extends Controller
         return redirect()->route('warga.laporan.index')->with('success', 'Laporan dihapus.');
     }
 
+    // Warga memberi penilaian (1-10) setelah laporan selesai.
+    public function beriRating(Request $request, Laporan $laporan)
+    {
+        $this->pastikanMilikSendiri($laporan);
+        abort_if($laporan->status !== 'selesai', 403, 'Penilaian hanya bisa diberikan setelah laporan selesai.');
+
+        $data = $request->validate([
+            'rating' => 'required|integer|min:1|max:10',
+            'ulasan_rating' => 'nullable|string|max:1000',
+        ]);
+
+        $laporan->update($data);
+
+        return redirect()->route('warga.laporan.show', $laporan)->with('success', 'Terima kasih! Penilaian Anda berhasil disimpan.');
+    }
+
     private function aturan(): array
     {
         return [
@@ -120,6 +137,7 @@ class LaporanController extends Controller
             'deskripsi' => 'required|string',
             'kategori_id' => 'required|exists:kategoris,id',
             'rt_id' => 'required|exists:rts,id',
+            'alamat_detail' => 'nullable|string|max:255',
             'foto' => 'nullable|image|max:2048',
         ];
     }
